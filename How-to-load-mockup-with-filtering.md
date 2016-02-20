@@ -29,8 +29,8 @@ Assume you want to load just lines with document numbers (`BELNR`) between 20000
 ```abap
   r_belnr-sign   = 'I'.
   r_belnr-option = 'BT'.
-  r_belnr-low    = '0002000000'. " In real code you will probably have some variable definning the current test case
-  r_belnr-high   = '0002999999'.
+  r_belnr-low    = '0002000000'. " In real code you will probably have some 
+  r_belnr-high   = '0002999999'. " variable definning the current test case
   append r_&1 to l_where-&1.
 ```
 
