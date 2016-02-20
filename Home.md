@@ -1,4 +1,4 @@
-Welcome to the Mockup loader wiki!
+Welcome to the ABAP Mockup loader wiki!
 
 ### HOWTOs section
 
