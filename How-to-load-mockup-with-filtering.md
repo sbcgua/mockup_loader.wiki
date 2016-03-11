@@ -1,4 +1,4 @@
-In v0.1.5 of the ABAP Mockup loader a new feature was introduced to filter data loaded by `load_data()` method (if you are not familiar with this method please have a look to [[How to load mockups]]). Let's assume we have this raw data:
+There is a feature in `load_data()` (and also `retrieve()`) to filter loaded data (if you are not familiar with load_data method please have a look to [[How to load mockups]]). Let's assume we have this raw data:
 
 ```
 BUKRS  GJAHR  BELNR    BLART  BLDAT       XBLNR  BKTXT
@@ -48,15 +48,26 @@ Assume you want to load just lines with document numbers (`BELNR`) between 20000
 
 4) That's it :)
 
-### Practical advice
+### Even simpler since 0.1.6 !
 
-It is convenient to use macro for adding range filters.
+In v0.1.6 two new filtering format were introduced (hopefully simpler ones ;)
+
+* Plain string filter. A really strainght forward one:
 
 ```abap
-  define add_range.
-    r_&1-sign   = &2.
-    r_&1-option = &3.
-    r_&1-low    = &4.
-    append r_&1 to l_where-&1.
-  end-of-definition.
+" select just lines with field BELNR = 0002000000
+o_ml->load_data( ... i_where = 'BELNR = 0002000000' ... ).
+```
+
+* Another form of range filter - hash-like structure (or also table) of `zcl_mockup_loader=>ty_where` type - a pair of string name of a field to filter and range (see [REFERENCE.md](../blob/master/REFERENCE.md#using-filtering) ).
+
+Should be quite convenient in ABAP 7.4:
+
+```abap
+types: r_buk type range of bukrs. " Maybe already defined for you somewhere
+data(lr) = value r_buk( ( sign = 'I' option = 'EQ' low = '1000' ) ).
+
+o_ml->LOAD_DATA( ... 
+        i_where = value zcl_mockup_loader=>ty_where( name = 'BUKRS' range = ref #( lr ) ) 
+        ...).
 ```
