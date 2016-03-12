@@ -67,7 +67,7 @@ Should be quite convenient in ABAP 7.4:
 types: r_buk type range of bukrs. " Maybe already defined for you somewhere
 data(lr) = value r_buk( ( sign = 'I' option = 'EQ' low = '1000' ) ).
 
-o_ml->LOAD_DATA( ... 
-        i_where = value zcl_mockup_loader=>ty_where( name = 'BUKRS' range = ref #( lr ) ) 
-        ...).
+o_ml->load_data( ... 
+  i_where = value zcl_mockup_loader=>ty_where( name = 'BUKRS' range = ref #( lr ) ) 
+  ...).
 ```
