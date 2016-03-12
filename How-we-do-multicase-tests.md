@@ -4,7 +4,9 @@ Let's suppose we have a method which is designed to identify quality of a produc
 
 You want to arrange the test infrastructure so that it is easy to add new tests (in particular, no coding required). Here is how we do it. 
 
-We prepared a unit test table with 3 cases, one of which has a missing parameter.
+### Data ###
+
+Let's say we prepared a unit test table with 3 cases, one of which has a missing parameter.
 
 ```
 DOCNO   PARAM     VALUE
@@ -19,7 +21,7 @@ DOCNO   PARAM     VALUE
 30      MOISTURE  12,10  
 ```  
 
-Another table is an index of test cases. Each refers to a DOCNO, describes expected result and describes the case in a human-readable form. Type field describes if the case is positive or negative.
+Another table is the index of test cases. Each refers to a `DOCNO`, describes expected result and describes the case in a human-readable form. `TYPE` field describes if the case is positive or negative.
 
 ```
 TESTID  TYPE   DOCNO  EXPECT  MSG
@@ -48,7 +50,7 @@ TESTID  TYPE   DOCNO  EXPECT  MSG
     data o        type ref to zcl_class_under_test.
 ```
 
-2) In `setup()` method acquire mockup loader instance and load index (see [[How to load mockups]] for `class_setup()` tips)
+2) In `setup()` method acquire a mockup loader instance and load index (see [[How to load mockups]] for `class_setup()` tips)
 
 
 
@@ -75,9 +77,9 @@ TESTID  TYPE   DOCNO  EXPECT  MSG
 
 3) And here is main test cycle
 
-```
+```abap
 
-  method test_assess_quality
+  method test_assess_quality.
     data l_case  type ty_test_case.
     data lo_ex   type cx_root.
     data lt_insp type zcl_class_under_test=>ty_inspections. " Whatever your type is
@@ -88,8 +90,8 @@ TESTID  TYPE   DOCNO  EXPECT  MSG
 
       try.
         o_ml->load_data( 
-          exporting i_obj       = 'TEST1/inspections'         " Our ispections data file
-                    i_where     = 'DOCNO = ' && l_case-testid " Filter only relevant lines
+          exporting i_obj       = 'TEST1/inspections'         " Ispections data file
+                    i_where     = 'DOCNO = ' && l_case-testid " Filter relevant lines
           importing e_container = lt_insp ).
 
         l_act = o->assess_quality( lt_insp ).
