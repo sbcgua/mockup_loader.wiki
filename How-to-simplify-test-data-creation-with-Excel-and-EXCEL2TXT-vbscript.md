@@ -8,7 +8,7 @@ And sheet content looks like this (fields starting with `'_'` are skipped by the
 
 [[img/excel2txt_sheet_example.png]]
 
-To use mockup loader you want each sheet like that saved as a tab-delimited TXT file in unicode, then placed into a folder with the same name as the excel file and then compressed into a zipfile. To do this you have to create an additional sheet called '_contents' which would list all relevant sheets and mark those, which need to be saved. The latter is useful when you are designing the test and not all of the stuff works - you can disable some of sheets temporarily.
+To use mockup loader you want each sheet like that saved as a tab-delimited TXT file in unicode, then placed into a folder with the same name as the excel file and then compressed into a zipfile. To do this you have to create an additional sheet called `_contents` which would list all relevant sheets and mark with X those, which need to be saved. The latter is useful when you are designing the test and not all of the stuff works yet - you can disable some of sheets temporarily.
 
 [[img/excel2txt_contents.png]]
 
@@ -28,25 +28,25 @@ The script does the following:
 
 [[img/excel2txt_terminal.png]]
 
-It's done. Now you can upload the zipfile to SMW0 or refer it as a file from your unit test. As you can see the console outputs also some statistics on what has been processed and the results summary. 
+It's done. Now you can upload the zipfile to `SMW0` or refer it as a file from your unit test. As you can see the console outputs also some statistics (errors in particular) on what has been processed and the results summary. 
 
 ## Extra features ##
 
-### build all ###
+### Build all ###
 
 There is a command parameter (`-a`) that convert **all** the Excel files in the current directory, opening them if required (only those which have `_contents` sheet are actually processed).
 
-Also there is a command to explicitly include (copy) an external directory to `uncompressed` folder. We use it to include some XMLs which are not generated dynamically. So a kind of 'Build complete' command, which rebuild complete `uncompressed` folder, would look like:
+Also there is a command to explicitly include (copy) an external directory to `uncompressed` folder. We use it to include some XMLs which are not generated dynamically. So a kind of '*Build complete*' command, which rebuild the whole `uncompressed` folder, would look like:
 
 ```
   excel2txt.vbs -a -i static_asset 
 ```  
 
-For convenience I created a couple of `.bat` files for different purposes in the test folder so that I can call incremental or complete build quickly when I need.
+For convenience I created a couple of `.bat` files for different purposes in the test folder so that I can call incremental or complete build quickly when I need: `build-all.bat`, `build-open.bat` ...
 
 ### GUI ###
 
-For those who don't like console there is a GUI mode - just run the script with a double click. :)
+For those who doesn't like console there is a GUI mode - just run the script with a double click. :)
 
 [[img/excel2txt_gui.png]]
 
