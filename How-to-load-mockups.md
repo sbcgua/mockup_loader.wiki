@@ -31,11 +31,11 @@ And you want to load it into an internal table (or just the 1st line to a struct
 
 ```abap
   method setup. 
-    data lo_ex      type ref to zcx_mockup_loader_error.
+    data lo_ex      type ref to cx_static_check.
 
     try.
       o_ml = zcl_mockup_loader=>get_instance( ).
-    catch zcx_mockup_loader_error into lo_ex.
+    catch cx_static_check into lo_ex.
       cl_aunit_assert=>fail( lo_ex->get_text( ) ).
     endtry.
 

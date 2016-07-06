@@ -10,7 +10,6 @@ Let's say we prepared a unit test table with 3 cases, one of which has a missing
 
 ```
 DOCNO   PARAM     VALUE
-10      WEIGHT    12,89
 10      QUANTITY  99
 10      MOISTURE  12,6
 20      WEIGHT    14,89
@@ -56,7 +55,7 @@ TESTID  TYPE   DOCNO  EXPECT  MSG
 
 ```abap
   method setup.
-    data lo_ex type ref to zcx_mockup_loader_error.
+    data lo_ex type ref to cx_static_check.
 
     create object o importing ... " << Object under test initialization
 
@@ -96,9 +95,9 @@ TESTID  TYPE   DOCNO  EXPECT  MSG
 
         l_act = o->assess_quality( lt_insp ).
 
-      catch zcx_mockup_loader_error into lo_ex. 
+      catch cx_static_check into lo_ex. 
         fail( lo_ex->get_text( ) ). " Mockup load error handling just in case
-      catch zcx_root into lo_ex.
+      catch cx_root into lo_ex.
         " do nothing - this is the expected exception for negative tests
         " better use specific exeption classes of course
       endtry.
